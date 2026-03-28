@@ -47,7 +47,7 @@ D2_PREDICTIONS = {
 }
 
 
-def _run_safely(fn, *args, label="", timeout=60.0) -> SearchResult:
+def _run_safely(fn, *args, label="", timeout=10.0) -> SearchResult:
     """Run a search function, catching any unexpected exceptions."""
     try:
         return fn(*args, timeout=timeout)

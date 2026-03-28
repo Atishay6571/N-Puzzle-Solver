@@ -64,11 +64,11 @@ def _colored_grid(state: PuzzleState, moved_tile: Optional[int] = None) -> str:
         for c in range(size):
             idx = r * size + c
             t = state.tiles[idx]
+            s = str(t).rjust(width)
             if t == 0:
                 row_parts.append(_c(GREY, " " * width))
             else:
                 goal_idx = t - 1
-                s = str(t).rjust(width)
                 if t == moved_tile:
                     s = _c(YELLOW + BOLD, s)
                 elif idx == goal_idx:
